@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>firstWeb</title>
+  <style>
+    /*hai pai nw nrn pen column*/
+     .popup-flex {
+  display: flex;
+  gap: 32px;
+}
+.popup-flex > div {
+  min-width: 150px;
+}
+.popup-flex ul {
+  margin: 8px 0 12px 0;
+  padding-left: 18px;
+  text-align: left;
+}
+  .popup-flex b {
+   font-family: 'Times New Roman', Times, serif Black, Arial, sans-serif;
+  font-size: 22px;
+  color: #000000;
+  display: block;
+  margin-bottom: 6px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+.popup-flex li {
+  font-family: 'Times New Roman', Times, serif Black, Arial, sans-serif;
+  font-size: 15px;
+  color: #000000;
+  display: block;
+  margin-bottom: 6px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+.player-no {
+  display: inline-block;
+  font-family: 'Times New Roman', Times, serif Black, Arial, sans-serif;
+  width: 2em;         /* กำหนดความกว้างเท่ากัน */
+  text-align: right;  /* ชิดขวา */
+  color: #b92222;
+  font-weight: bold;
+  margin-right: 6px;
+  font-size: 15px;
+}
+    .navbar {
+      background-color: rgb(185, 34, 34);
+      padding:  0px;
+      margin-top: 0px; /* ຫຍັບຂື້ນໄລຍະ 0*/
+      display: flex;
+      justify-content:  space-around;
+      position: relative; /* เพื่อให้ ::before และ ::after ทำงานได้ */
+      /*gap: 0px; /* ຫຍັບລະຫວ່າງ */
+    }
+    /* 
+    .navbar a {
+      display: inline-block;
+      color: rgb(0, 0, 0);
+      text-decoration: none;
+      font-weight: bold;
+      font-size: 16px;
+      padding:  10px 20px ;
+      border-radius: 5px;
+      background-color: white;
+      text-transform: uppercase;
+      transition: background-color 0.3s;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    }
+    .navbar a:hover 
+  {
+    border-bottom: 5px solid white;
+   background-color: #f5f5f5;
+  }
+    */
+        .menu-item {
+      
+      display: inline-block; /* แสดงเป็นบล็อก */
+      background-color: rgb(185, 34, 34);
+      color: white;   /* สีตัวอักษร */
+      padding: 30px 30px;   /* เว้นที่ว่างรอบๆ */
+      text-decoration: none; /* ไม่มีเส้นขีดใต้ */
+      font-weight: bold; /* ตัวหนา */
+      font-size: 30px;  /* ขนาดตัวอักษร */
+      text-transform: uppercase; /* ตัวพิมพ์ใหญ่ทั้งหมด */
+      transition: all 0s ease;
+      position: relative; /* เพื่อให้ ::before และ ::after ทำงานได้ */
+     
+
+    }
+    
+    .popup {
+  display: none; /* ອົງປະກອບຈະຍັງບໍ່ສະແດງເຸທີງໜ້າເວັບເທື່ອ*/
+  position: absolute;   /* ຈັດຕົວໃນສະຖານທີ່ */
+  top: 100%;      /* อยู่ใต้ปุ่มเมนู */
+  left: 0;
+  width: max-content; /* ปรับความกว้างให้พอดีกับเนื้อหา */
+  min-width: 200px; /* กำหนดความกว้างขั้นต่ำ */
+  background: #ffffff;  /* พื้นหลังสีขาว */
+  color: #b92222; /* สีตัวอักษร */
+  padding: 20px 20px;   /* เว้นที่ว่างรอบๆ */
+  box-shadow: 0 2px 8px rgba(0,0,0,0.15); /* เงา */
+  white-space: normal;  /* ให้ข้อความแสดงในบรรทัดใหม่ */
+  z-index: 1000;  /* ให้อยู่ด้านบนสุด */
+  font-size: 18px;
+  text-align: left;   /* จัดข้อความชิดซ้าย */
+  
+  border-bottom: 2px solid #b92222;   /* ขอบล่างสีแดง */
+}
+
+    /* ขาแหว่งซ้าย-ขวา */
+    .menu-item::before,
+    .menu-item::after {
+      content: "";  /* สร้างเนื้อหาเปล่า */
+      position: absolute;   /* ตำแหน่งสัมพัทธ์กับ .menu-item */
+      bottom: 0;  /* อยู่ที่ด้านล่าง */
+      width: 100%;  /* กว้างเต็ม */
+      height: 10px; /* ความสูงของขา */
+      background-color: white; /* สีพื้นหลังขา */
+      opacity: 0;         /* เริ่มต้นด้วยความโปร่งใส */
+      transition: opacity 0s ease; /* การเปลี่ยนแปลงความโปร่งใส */
+    }
+
+    .menu-item::before {
+      left: 0; /* ขาซ้าย */
+    }
+
+    .menu-item::after {
+      right: 0;   /* ขาขวา */
+      
+    }
+
+    /* แสดงขาเมื่อ hover */
+    .menu-item:hover::before,
+    .menu-item:hover::after {
+      opacity: 1; /* ทำให้ขาแสดงเมื่อ hover */
+      
+      
+    }
+    .menu-item:hover .popup {
+  display: block;
+  
+    }
+    /* CSS */
+    body {
+      
+     /* height: 100vh;  */ /* ใช้เต็มหน้าจอ */
+      margin: 0;
+      
+       justify-content: center;  /* จัดแนวนอน */
+     /* align-items: top; */    /* จัดแนวตั้ง */
+      background-color: #f0f0f0;
+    }
+    /*
+    button {
+      background-color: #747171;
+      color: rgb(255, 0, 0);
+      
+      border-top-left-radius: 10px  ;
+      border-bottom-left-radius:10px  ;
+      border-top-right-radius:10px ;
+      border-bottom-right-radius:10px  ;
+      padding: 20px 60px;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: purple
+    }
+      */
+      
+    /* H1 style */
+    h1{
+      text-align: center;
+      margin-top: 0px;  /* ຫຍັບຂື້ນໄລຍະ 0 */
+      margin-bottom: 0px; /* ຫຍັບລົງໄລຍະ 0 */
+      font-size: 100px;   
+      color: rgb(255, 255, 255);
+        /* padding-bottom: 5px; */  /* เว้นที่ว่างด้านบน */;
+        /* พื้นหลังรูปภาพจากลิงก์ */
+      background-image: url('Arsenal wallpaper.avif');  /* เปลี่ยนเป็น URL ของรูปภาพที่ต้องการ */
+      background-size: cover;         /* ปรับให้รูปเต็มพื้นที่ */
+      background-position: center;    /* จัดให้อยู่ตรงกลาง */
+      background-repeat: no-repeat;   /* ไม่วนซ้ำ */
+      
+    }
+  </style>
+</head>
+
+ <body1>
+
+ </body1>
+<body>
+  <h1>ARSENAL</h1>
+<!-- tab menu der-->
+ <div class="navbar">     
+  <a href="index.html" > 
+  <img src="Arsenal-Logo-1.png"style="height:70px; vertical-align:middle; margin-left:10px; margin-right:0; margin-top: 10px;">
+    
+</a>
+   <a href="index.html" class="menu-item">
+    Home
+    <span class="popup">
+      Arsenal Official
+    </span>
+  </a>
+  <a href="https://www.arsenal.com/news" class="menu-item">
+    NEWS
+    <span class="popup">Arsenal News</span>
+    
+  </a>
+  <a href="team.html" class="menu-item">
+    TEAM
+    
+<span class="popup">
+      
+      <div class="popup-flex">
+      <div>
+        <b>GOALKEEPERS</b>
+        <ul>
+          <li><span class="player-no">1</span> David Raya</li>
+      <li><span class="player-no">13</span> Kepa Arrizabalaga</li>
+      <li><span class="player-no">31</span> Karl Hein</li>
+        </ul>
+      </div>
+      <div>
+        <b>DEFENDERS</b>
+        <ul>
+      <li><span class="player-no" >2</span> William Saliba</li>     
+      <li><span class="player-no" >3</span>  Cristhian Mosquera</li>  
+      <li><span class="player-no">4</span>  Ben White</li>
+      <li><span class="player-no">6</span>  Gabriel</li>
+      <li><span class="player-no">12</span> Jurrien Timber</li>
+      <li><span class="player-no">15</span> Jakub Kiwior</li>
+      <li><span class="player-no">17</span> Oleksandr Zinchenko</li>
+      <li><span class="player-no">33</span> Riccardo Calafiori</li>
+      <li><span class="player-no">49</span> Myles Lewis-Skelly</li>
+    </ul>
+      </div>
+      <div>
+        <b>MIDFIELDERS</b>
+        <ul>
+    <li><span class="player-no">8</span> Martin Odegaard</li>
+    <li><span class="player-no">16</span> Christian Norgaard</li>
+    <li><span class="player-no">21</span> Fabio Vieira</li>
+    <li><span class="player-no">23</span> Mikel Merino</li>
+    <li><span class="player-no">28</span> Albert Sambi Lokonga</li>
+    <li><span class="player-no">36</span> Martin Zubimendi</li>
+    <li><span class="player-no">41</span> Declan Rice</li>
+  </ul>
+      </div>
+      <div>
+        <b>FORWARDS</b>
+        <ul>
+    <li><span class="player-no">7</span> Bukayo Saka</li>
+    <li><span class="player-no">9</span> Gabriel Jesus</li>
+    <li><span class="player-no">11</span> Gabriel Martinelli</li>
+    <li><span class="player-no">14</span> Viktor Gyokeres</li>
+    <li><span class="player-no">19</span> Leandro Trossard</li>
+    <li><span class="player-no">20</span> Noni Madueke</li>
+    <li><span class="player-no">24</span> Reiss Nelson</li>
+    <li><span class="player-no">29</span> Kai Havertz</li>
+  </ul>
+      </div>
+    </div>
+
+    
+
+    </span>
+  </a>
+  <a href="tickets.html" class="menu-item">
+    TICKETS
+    <span class="popup">ตั๋วเข้าชม</span>
+    
+  </a>
+  <a href="matches.html" class="menu-item">
+    MATCHES
+    <span class="popup">ตารางการแข่งขัน</span>
+    
+  </a>
+  <a href="membership.html" class="menu-item">
+    MEMBERSHIP
+    <span class="popup">สมาชิก</span>
+    
+  </a>
+  <a href="history.html" class="menu-item">
+    HISTORY
+    <span class="popup">ประวัติสโมสร</span>
+    
+  </a>
+  <a href="supoorters.html" class="menu-item">
+    SUPORTERS
+    <span class="popup">แฟนคลับ</span>
+    
+  </a>
+ </div> <!-- ปิด navbar -->
+
+<!-- วางเนื้อหาทีมตรงนี้ -->
+<div class="popup-flex" style="margin:10px auto 0 auto; max-width:1250px;">
+  <div>
+    <div style="background:#f7f7f7; padding:40px 0px;">
+      <!-- GOALKEEPERS -->
+  <h2 style="font-family:'Times New Roman', Times, serif Black,sans-serif; font-size:36px; margin-left:80px; letter-spacing:2px;">GOALKEEPERS</h2>
+  <div style="display:flex; gap:32px; flex-wrap:wrap; margin-left:80px;">
+    <!-- การ์ดผู้เล่น 1 -->
+    <div style="background:#fff; border-radius:4px; width:340px; box-shadow:0 2px 8px rgba(0,0,0,0.04); overflow:hidden;">
+      <img src="raya.jpg" alt="David Raya" style="width:100%; height:260px; object-fit:cover; background:#eee;">
+      <div style="display:flex; justify-content:space-between; align-items:flex-end; padding:16px 16px 0 16px;">
+        <div>
+          <span style="font-family:'Times New Roman', Times, serif Black,sans-serif; font-size:15px; color:#bbb; display:block;">DAVID</span>
+          <span style="font-family:'Times New Roman', Times, serif Black,sans-serif; font-size:24px; color:#111; font-weight:bold; letter-spacing:1px;">RAYA</span>
+        </div>
+        <span style="font-family:'Times New Roman', Times, serif Black,sans-serif; font-size:40px; color:#111; font-weight:bold; margin-left:16px;">1</span>
+      </div>
+      <div style="display:flex; align-items:center; gap:8px; padding:8px 16px 16px 16px;">
+        <img src="spain.png" alt="Spain" style="width:24px; height:16px; object-fit:cover; border-radius:2px; border:1px solid #ddd;">
+        <span style="font-family:'Times New Roman', Times, serif Black,sans-serif;">Spain</span>
+      </div>
+    </div>
+    <!-- การ์ดผู้เล่น 2 -->
+    <div style="background:#fff; border-radius:4px; width:340px; box-shadow:0 2px 8px rgba(0,0,0,0.04); overflow:hidden;">
+      <img src="kepa.jpg" alt="Kepa Arrizabalaga" style="width:100%; height:260px; object-fit:cover; background:#eee;">
+      <div style="display:flex; justify-content:space-between; align-items:flex-end; padding:16px 16px 0 16px;">
+        <div>
+          <span style="font-family:'Times New Roman', Times, serif Black,sans-serif; font-size:15px; color:#bbb; display:block;">KEPA</span>
+          <span style="font-family:'Times New Roman', Times, serif Black,sans-serif; font-size:24px; color:#111; font-weight:bold; letter-spacing:1px;">ARRIZABALAGA</span>
+        </div>
+        <span style="font-family:'Times New Roman', Times, serif Black,sans-serif; font-size:40px; color:#111; font-weight:bold; margin-left:16px;">13</span>
+      </div>
+      <div style="display:flex; align-items:center; gap:8px; padding:8px 16px 16px 16px;">
+        <img src="spain.png" alt="Spain" style="width:24px; height:16px; object-fit:cover; border-radius:2px; border:1px solid #ddd;">
+        <span style="font-family:'Times New Roman', Times, serif Black,sans-serif;">Spain</span>
+      </div>
+    </div>
+    <!-- การ์ดผู้เล่น 3 -->
+    <div style="background:#fff; border-radius:4px; width:340px; box-shadow:0 2px 8px rgba(0,0,0,0.04); overflow:hidden;">
+      <img src="hein.jpg" alt="Karl Hein" style="width:100%; height:260px; object-fit:cover; background:#eee;">
+      <div style="display:flex; justify-content:space-between; align-items:flex-end; padding:16px 16px 0 16px;">
+        <div>
+          <span style="font-family:'Times New Roman', Times, serif Black,sans-serif; font-size:15px; color:#bbb; display:block;">KARL</span>
+          <span style="font-family:'Times New Roman', Times, serif Black,sans-serif; font-size:24px; color:#111; font-weight:bold; letter-spacing:1px;">HEIN</span>
+        </div>
+        <span style="font-family:'Times New Roman', Times, serif Black,sans-serif; font-size:40px; color:#111; font-weight:bold; margin-left:16px;">31</span>
+      </div>
+      <div style="display:flex; align-items:center; gap:8px; padding:8px 16px 16px 16px;">
+        <img src="estonia.png" alt="Estonia" style="width:24px; height:16px; object-fit:cover; border-radius:2px; border:1px solid #ddd;">
+        <span style="font-family:'Times New Roman', Times, serif Black,sans-serif;">Estonia</span>
+      </div>
+    </div>
+    </div>
+    <!-- DEFENDER -->
+     
+  <h2 style="font-family:'Times New Roman', Times, serif Black,sans-serif; font-size:36px; margin-left:80px; letter-spacing:2px; margin-top:48px;">DEFENDERS</h2>
+  <div style="display:flex; gap:32px; flex-wrap:wrap; margin-left:80px;">
+    <!-- การ์ดผู้เล่น 4 -->
+     <div style="background:#fff; border-radius:4px; width:340px; box-shadow:0 2px 8px rgba(0,0,0,0.04); overflow:hidden;">
+      <img src="saliba.jpg" alt="William Saliba" style="width:100%; height:260px; object-fit:cover; background:#eee;">
+      <div style="display:flex; justify-content:space-between; align-items:flex-end; padding:16px 16px 0 16px;">
+        <div>
+          <span style="font-family:'Times New Roman', Times, serif Black,sans-serif; font-size:15px; color:#bbb; display:block;">WILLIAM</span>
+          <span style="font-family:'Times New Roman', Times, serif Black,sans-serif; font-size:24px; color:#111; font-weight:bold; letter-spacing:1px;">SALIBA</span>
+        </div>
+        <span style="font-family:'Times New Roman', Times, serif Black,sans-serif; font-size:40px; color:#111; font-weight:bold; margin-left:16px;">2</span>
+      </div>
+      <div style="display:flex; align-items:center; gap:8px; padding:8px 16px 16px 16px;">
+        <img src="france.png" alt="France" style="width:24px; height:16px; object-fit:cover; border-radius:2px; border:1px solid #ddd;">
+        <span style="font-family:'Times New Roman', Times, serif Black,sans-serif;">France</span>
+      </div>
+    </div>
+     <!-- การ์ดผู้เล่น 5 -->
+      <div style="background:#fff; border-radius:4px; width:340px; box-shadow:0 2px 8px rgba(0,0,0,0.04); overflow:hidden;">
+      <img src="Mosquera.jpg" alt="William Saliba" style="width:100%; height:260px; object-fit:cover; background:#eee;">
+      <div style="display:flex; justify-content:space-between; align-items:flex-end; padding:16px 16px 0 16px;">
+        <div>
+          <span style="font-family:'Times New Roman', Times, serif Black,sans-serif; font-size:15px; color:#bbb; display:block;">CRISTHIAN</span>
+          <span style="font-family:'Times New Roman', Times, serif Black,sans-serif; font-size:24px; color:#111; font-weight:bold; letter-spacing:1px;">MOSQUERA</span>
+        </div>
+        <span style="font-family:'Times New Roman', Times, serif Black,sans-serif; font-size:40px; color:#111; font-weight:bold; margin-left:16px;">3</span>
+      </div>
+      <div style="display:flex; align-items:center; gap:8px; padding:8px 16px 16px 16px;">
+        <img src="spain.png" alt="Spain" style="width:24px; height:16px; object-fit:cover; border-radius:2px; border:1px solid #ddd;">
+        <span style="font-family:'Times New Roman', Times, serif Black,sans-serif;">Spain</span>
+      </div>
+    </div>
+     <!-- การ์ดผู้เล่น 6 -->
+      <div style="background:#fff; border-radius:4px; width:340px; box-shadow:0 2px 8px rgba(0,0,0,0.04); overflow:hidden;">
+      <img src="jackgod.jpg" alt="William Saliba" style="width:100%; height:260px; object-fit:cover; background:#eee;">
+      <div style="display:flex; justify-content:space-between; align-items:flex-end; padding:16px 16px 0 16px;">
+        <div>
+          <span style="font-family:'Times New Roman', Times, serif Black,sans-serif; font-size:15px; color:#bbb; display:block;">PHIMTHONG</span>
+          <span style="font-family:'Times New Roman', Times, serif Black,sans-serif; font-size:24px; color:#111; font-weight:bold; letter-spacing:1px;">LITTHIDETH</span>
+        </div>
+        <span style="font-family:'Times New Roman', Times, serif Black,sans-serif; font-size:40px; color:#111; font-weight:bold; margin-left:16px;">66</span>
+      </div>
+      <div style="display:flex; align-items:center; gap:8px; padding:8px 16px 16px 16px;">
+        <img src="laos.png" alt="Laos" style="width:24px; height:16px; object-fit:cover; border-radius:2px; border:1px solid #ddd;">
+        <span style="font-family:'Times New Roman', Times, serif Black,sans-serif;">Laos</span>
+      </div>
+    </div>
+     <!-- การ์ดผู้เล่น GABRIEL -->
+  <div style="background:#fff; border-radius:4px; width:340px; box-shadow:0 2px 8px rgba(0,0,0,0.04); overflow:hidden;">
+    <img src="gabriel.jpg" alt="Gabriel" style="width:100%; height:260px; object-fit:cover; background:#eee;">
+    <div style="display:flex; justify-content:space-between; align-items:flex-end; padding:16px 16px 0 16px;">
+      <div>
+     <span style="font-family:'Times New Roman', Times, serif Black,sans-serif; font-size:15px; color:#bbb; display:block;">GABRIEL</span>
+        <span style="font-family:'Times New Roman', Times, serif Black,sans-serif; font-size:24px; color:#111; font-weight:bold;">MAGALHAES</span>
+      </div>
+      <span style="font-family:'Times New Roman', Times, serif Black,sans-serif; font-size:40px; color:#111; font-weight:bold;">6</span>
+    </div>
+    <div style="display:flex; align-items:center; gap:8px; padding:8px 16px 16px 16px;">
+      <img src="brazil.png" alt="Brazil" style="width:24px; height:16px; border-radius:2px; border:1px solid #ddd;">
+      <span style="font-family:'Times New Roman', Times, serif Black,sans-serif;">Brazil</span>
+    </div>
+  </div>
+  <!-- การ์ดผู้เล่น JURRIEN TIMBER -->
+  <div style="background:#fff; border-radius:4px; width:340px;box-shadow:0 2px 8px rgba(0,0,0,0.04); overflow:hidden;">
+    <img src="timber.jpg" alt="Jurrien Timber" style="width:100%; height:260px; object-fit:cover; background:#eee;">
+    <div style="display:flex; justify-content:space-between; align-items:flex-end; padding:16px 16px 0 16px;">
+      <div>
+        <span style="font-family:'Times New Roman', Times, serif Black,sans-serif; font-size:15px; color:#bbb; display:block;">JURRIEN</span>
+        <span style="font-family:'Times New Roman', Times, serif Black,sans-serif; font-size:24px; color:#111; font-weight:bold;">TIMBER</span>
+      </div>
+      <span style="font-family:'Times New Roman', Times, serif Black,sans-serif; font-size:40px; color:#111; font-weight:bold;">12</span>
+    </div>
+    <div style="display:flex; align-items:center; gap:8px; padding:8px 16px 16px 16px;">
+      <img src="netherlands.png" alt="Netherlands" style="width:24px; height:16px; border-radius:2px; border:1px solid #ddd;">
+      <span style="font-family:'Times New Roman', Times, serif Black,sans-serif;">Netherlands</span>
+    </div>
+  </div>
+  <!-- การ์ดผู้เล่น JAKUB KIWIOR -->
+  <div style="background:#fff; border-radius:4px; width:340px;box-shadow:0 2px 8px rgba(0,0,0,0.04); overflow:hidden;">
+    <img src="kiwior.jpg" alt="Jakub Kiwior" style="width:100%; height:260px; object-fit:cover; background:#eee;">
+    <div style="display:flex; justify-content:space-between; align-items:flex-end; padding:16px 16px 0 16px;">
+      <div>
+        <span style="font-family:'Times New Roman', Times, serif Black,sans-serif; font-size:15px; color:#bbb; display:block;">JAKUB</span>
+        <span style="font-family:'Times New Roman', Times, serif Black,sans-serif; font-size:24px; color:#111; font-weight:bold;">KIWIOR</span>
+      </div>
+      <span style="font-family:'Times New Roman', Times, serif Black,sans-serif; font-size:40px; color:#111; font-weight:bold;">15</span>
+    </div>
+    <div style="display:flex; align-items:center; gap:8px; padding:8px 16px 16px 16px;">
+      <img src="poland.png" alt="Poland" style="width:24px; height:16px; border-radius:2px; border:1px solid #ddd;">
+      <span style="font-family:'Times New Roman', Times, serif Black,sans-serif;">Poland</span>
+    </div>
+  </div>
+  <!-- การ์ดผู้เล่น OLEKSANDR ZINCHENKO -->
+  <div style="background:#fff; border-radius:4px; width:340px;box-shadow:0 2px 8px rgba(0,0,0,0.04); overflow:hidden;">
+    <img src="zinchenko.jpg" alt="Oleksandr Zinchenko" style="width:100%; height:260px; object-fit:cover; background:#eee;">
+    <div style="display:flex; justify-content:space-between; align-items:flex-end; padding:16px 16px 0 16px;">
+      <div>
+        <span style="font-family:'Times New Roman', Times, serif Black,sans-serif; font-size:15px; color:#bbb; display:block;">OLEKSANDR</span>
+        <span style="font-family:'Times New Roman', Times, serif Black,sans-serif; font-size:24px; color:#111; font-weight:bold;">ZINCHENKO</span>
+      </div>
+      <span style="font-family:'Times New Roman', Times, serif Black,sans-serif; font-size:40px; color:#111; font-weight:bold;">17</span>
+    </div>
+    <div style="display:flex; align-items:center; gap:8px; padding:8px 16px 16px 16px;">
+      <img src="ukraine.png" alt="Ukraine" style="width:24px; height:16px; border-radius:2px; border:1px solid #ddd;">
+      <span style="font-family:'Times New Roman', Times, serif Black,sans-serif;">Ukraine</span>
+    </div>
+  </div>
+  <!-- การ์ดผู้เล่น RICCARDO CALAFIORI -->
+  <div style="background:#fff; border-radius:4px; width:340px;box-shadow:0 2px 8px rgba(0,0,0,0.04); overflow:hidden;">
+    <img src="calafiori.jpg" alt="Riccardo Calafiori" style="width:100%; height:260px; object-fit:cover; background:#eee;">
+    <div style="display:flex; justify-content:space-between; align-items:flex-end; padding:16px 16px 0 16px;">
+      <div>
+        <span style="font-family:'Times New Roman', Times, serif Black,sans-serif; font-size:15px; color:#bbb; display:block;">RICCARDO</span>
+        <span style="font-family:'Times New Roman', Times, serif Black,sans-serif; font-size:24px; color:#111; font-weight:bold;">CALAFIORI</span>
+      </div>
+      <span style="font-family:'Times New Roman', Times, serif Black,sans-serif; font-size:40px; color:#111; font-weight:bold;">33</span>
+    </div>
+    <div style="display:flex; align-items:center; gap:8px; padding:8px 16px 16px 16px;">
+      <img src="italy.png" alt="Italy" style="width:24px; height:16px; border-radius:2px; border:1px solid #ddd;">
+      <span style="font-family:'Times New Roman', Times, serif Black,sans-serif;">Italy</span>
+    </div>
+  </div>
+  <!-- การ์ดผู้เล่น MYLES LEWIS-SKELLY -->
+  <div style="background:#fff; border-radius:4px; width:340px;box-shadow:0 2px 8px rgba(0,0,0,0.04); overflow:hidden;">
+    <img src="lewis-skelly.jpg" alt="Myles Lewis-Skelly" style="width:100%; height:260px; object-fit:cover; background:#eee;">
+    <div style="display:flex; justify-content:space-between; align-items:flex-end; padding:16px 16px 0 16px;">
+      <div>
+        <span style="font-family:'Times New Roman', Times, serif Black,sans-serif; font-size:15px; color:#bbb; display:block;">MYLES</span>
+        <span style="font-family:'Times New Roman', Times, serif Black,sans-serif; font-size:24px; color:#111; font-weight:bold;">LEWIS-SKELLY</span>
+      </div>
+      <span style="font-family:'Times New Roman', Times, serif Black,sans-serif; font-size:40px; color:#111; font-weight:bold;">49</span>
+    </div>
+    <div style="display:flex; align-items:center; gap:8px; padding:8px 16px 16px 16px;">
+      <img src="england.png" alt="England" style="width:24px; height:16px; border-radius:2px; border:1px solid #ddd;">
+      <span style="font-family:'Times New Roman', Times, serif Black,sans-serif;">England</span>
+    </div>
+  </div>
+      
+
+  </div>
+  <!-- MIDFIELDERS -->
+
+  <h2 style="font-family:'Times New Roman', Times, serif Black,sans-serif; font-size:36px; margin-left:80px; letter-spacing:2px; margin-top:48px;">MIDFIELDERS</h2>
+  <div style="display:flex; gap:32px; flex-wrap:wrap; margin-left:80px;">
+    <!-- การ์ดผู้เล่น ODEGAARD -->
+     <div style="background:#fff; border-radius:4px; width:340px; box-shadow:0 2px 8px rgba(0,0,0,0.04); overflow:hidden;">
+      <img src="odegaard.jpg" alt="Martin Ødegaard" style="width:100%; height:260px; object-fit:cover; background:#eee;">
+      <div style="display:flex; justify-content:space-between; align-items:flex-end; padding:16px 16px 0 16px;">
+        <div>
+          <span style="font-family:'Times New Roman', Times, serif Black,sans-serif; font-size:15px; color:#bbb; display:block;">MARTIN</span>
+          <span style="font-family:'Times New Roman', Times, serif Black,sans-serif; font-size:24px; color:#111; font-weight:bold; letter-spacing:1px;">ØDEGAARD</span>
+        </div>
+        <span style="font-family:'Times New Roman', Times, serif Black,sans-serif; font-size:40px; color:#111; font-weight:bold; margin-left:16px;">8</span>
+      </div>
+      <div style="display:flex; align-items:center; gap:8px; padding:8px 16px 16px 16px;">
+        <img src="norway.png" alt="norway" style="width:24px; height:16px; object-fit:cover; border-radius:2px; border:1px solid #ddd;">
+        <span style="font-family:'Times New Roman', Times, serif Black,sans-serif;">Norway</span>
+      </div>
+    </div>
+    <!-- การ์ดผู้เล่น NORGAARD -->
+     <div style="background:#fff; border-radius:4px; width:340px; box-shadow:0 2px 8px rgba(0,0,0,0.04); overflow:hidden;">
+      <img src="norgaard.jpg" alt="Christian Nørgaard" style="width:100%; height:260px; object-fit:cover; background:#eee;">
+      <div style="display:flex; justify-content:space-between; align-items:flex-end; padding:16px 16px 0 16px;">
+        <div>
+          <span style="font-family:'Times New Roman', Times, serif Black,sans-serif; font-size:15px; color:#bbb; display:block;">CHRISTIAN</span>
+          <span style="font-family:'Times New Roman', Times, serif Black,sans-serif; font-size:24px; color:#111; font-weight:bold; letter-spacing:1px;">NØRGAARD</span>
+        </div>
+        <span style="font-family:'Times New Roman', Times, serif Black,sans-serif; font-size:40px; color:#111; font-weight:bold; margin-left:16px;">16</span>
+      </div>
+      <div style="display:flex; align-items:center; gap:8px; padding:8px 16px 16px 16px;">
+        <img src="denmark.png" alt="denmark" style="width:24px; height:16px; object-fit:cover; border-radius:2px; border:1px solid #ddd;">
+        <span style="font-family:'Times New Roman', Times, serif Black,sans-serif;">Denmark</span>
+      </div>
+    </div>
+    <!-- การ์ดผู้เล่น VIEIRA -->
+     <div style="background:#fff; border-radius:4px; width:340px; box-shadow:0 2px 8px rgba(0,0,0,0.04); overflow:hidden;">
+      <img src="vieira.jpg" alt="Fabio Vieira" style="width:100%; height:260px; object-fit:cover; background:#eee;">
+      <div style="display:flex; justify-content:space-between; align-items:flex-end; padding:16px 16px 0 16px;">
+        <div>
+          <span style="font-family:'Times New Roman', Times, serif Black,sans-serif; font-size:15px; color:#bbb; display:block;">FABIO</span>
+          <span style="font-family:'Times New Roman', Times, serif Black,sans-serif; font-size:24px; color:#111; font-weight:bold; letter-spacing:1px;">VIEIRA</span>
+        </div>
+        <span style="font-family:'Times New Roman', Times, serif Black,sans-serif; font-size:40px; color:#111; font-weight:bold; margin-left:16px;">21</span>
+      </div>
+      <div style="display:flex; align-items:center; gap:8px; padding:8px 16px 16px 16px;">
+        <img src="portugal.png" alt="portugal" style="width:24px; height:16px; object-fit:cover; border-radius:2px; border:1px solid #ddd;">
+        <span style="font-family:'Times New Roman', Times, serif Black,sans-serif;">Portugal</span>
+      </div>
+    </div>
+    <!-- การ์ดผู้เล่น MERINO -->
+     <div style="background:#fff; border-radius:4px; width:340px; box-shadow:0 2px 8px rgba(0,0,0,0.04); overflow:hidden;">
+      <img src="merino.jpg" alt="Mikel Merino" style="width:100%; height:260px; object-fit:cover; background:#eee;">
+      <div style="display:flex; justify-content:space-between; align-items:flex-end; padding:16px 16px 0 16px;">
+        <div>
+          <span style="font-family:'Times New Roman', Times, serif Black,sans-serif; font-size:15px; color:#bbb; display:block;">MIKEL</span>
+          <span style="font-family:'Times New Roman', Times, serif Black,sans-serif; font-size:24px; color:#111; font-weight:bold; letter-spacing:1px;">MERINO</span>
+        </div>
+        <span style="font-family:'Times New Roman', Times, serif Black,sans-serif; font-size:40px; color:#111; font-weight:bold; margin-left:16px;">23</span>
+      </div>
+      <div style="display:flex; align-items:center; gap:8px; padding:8px 16px 16px 16px;">
+        <img src="spain.png" alt="spain" style="width:24px; height:16px; object-fit:cover; border-radius:2px; border:1px solid #ddd;">
+        <span style="font-family:'Times New Roman', Times, serif Black,sans-serif;">Spain</span>
+      </div>
+    </div>
+    <!-- การ์ดผู้เล่น Sambi Lokonga -->
+     <div style="background:#fff; border-radius:4px; width:340px; box-shadow:0 2px 8px rgba(0,0,0,0.04); overflow:hidden;">
+      <img src="lokonga.jpg" alt="Sambi Lokonga" style="width:100%; height:260px; object-fit:cover; background:#eee;">
+      <div style="display:flex; justify-content:space-between; align-items:flex-end; padding:16px 16px 0 16px;">
+        <div>
+          <span style="font-family:'Times New Roman', Times, serif Black,sans-serif; font-size:15px; color:#bbb; display:block;">SAMBI</span>
+          <span style="font-family:'Times New Roman', Times, serif Black,sans-serif; font-size:24px; color:#111; font-weight:bold; letter-spacing:1px;">LOKONGA</span>
+        </div>
+        <span style="font-family:'Times New Roman', Times, serif Black,sans-serif; font-size:40px; color:#111; font-weight:bold; margin-left:16px;">28</span>
+      </div>
+      <div style="display:flex; align-items:center; gap:8px; padding:8px 16px 16px 16px;">
+        <img src="belgium.png" alt="belgium" style="width:24px; height:16px; object-fit:cover; border-radius:2px; border:1px solid #ddd;">
+        <span style="font-family:'Times New Roman', Times, serif Black,sans-serif;">Belgium</span>
+      </div>
+      </div>
+      <!-- การ์ดผู้เล่น zubimendi -->
+     <div style="background:#fff; border-radius:4px; width:340px; box-shadow:0 2px 8px rgba(0,0,0,0.04); overflow:hidden;">
+      <img src="zubimendi.jpg" alt="Martin Ødegaard" style="width:100%; height:260px; object-fit:cover; background:#eee;">
+      <div style="display:flex; justify-content:space-between; align-items:flex-end; padding:16px 16px 0 16px;">
+        <div>
+          <span style="font-family:'Times New Roman', Times, serif Black,sans-serif; font-size:15px; color:#bbb; display:block;">MARTIN</span>
+          <span style="font-family:'Times New Roman', Times, serif Black,sans-serif; font-size:24px; color:#111; font-weight:bold; letter-spacing:1px;">ZUBIMENDI</span>
+        </div>
+        <span style="font-family:'Times New Roman', Times, serif Black,sans-serif; font-size:40px; color:#111; font-weight:bold; margin-left:16px;">35</span>
+      </div>
+      <div style="display:flex; align-items:center; gap:8px; padding:8px 16px 16px 16px;">
+        <img src="spain.png" alt="spain" style="width:24px; height:16px; object-fit:cover; border-radius:2px; border:1px solid #ddd;">
+        <span style="font-family:'Times New Roman', Times, serif Black,sans-serif;">Spain</span>
+      </div>
+    </div>
+    
+    <!-- การ์ดผู้เล่น rice -->
+     <div style="background:#fff; border-radius:4px; width:340px; box-shadow:0 2px 8px rgba(0,0,0,0.04); overflow:hidden;">
+      <img src="rice.jpg" alt="Declan Rice" style="width:100%; height:260px; object-fit:cover; background:#eee;">
+      <div style="display:flex; justify-content:space-between; align-items:flex-end; padding:16px 16px 0 16px;">
+        <div>
+          <span style="font-family:'Times New Roman', Times, serif Black,sans-serif; font-size:15px; color:#bbb; display:block;">DECLAN</span>
+          <span style="font-family:'Times New Roman', Times, serif Black,sans-serif; font-size:24px; color:#111; font-weight:bold; letter-spacing:1px;">RICE</span>
+        </div>
+        <span style="font-family:'Times New Roman', Times, serif Black,sans-serif; font-size:40px; color:#111; font-weight:bold; margin-left:16px;">41</span>
+      </div>
+      <div style="display:flex; align-items:center; gap:8px; padding:8px 16px 16px 16px;">
+        <img src="england.png" alt="england" style="width:24px; height:16px; object-fit:cover; border-radius:2px; border:1px solid #ddd;">
+        <span style="font-family:'Times New Roman', Times, serif Black,sans-serif;">England</span>
+      </div>
+    </div>
+     </div>
+     
+     <!-- FORWARDS -->
+
+  <h2 style="font-family:'Times New Roman', Times, serif Black,sans-serif; font-size:36px; margin-left:80px; letter-spacing:2px; margin-top:48px;">FORWARDS</h2>
+  <div style="display:flex; gap:32px; flex-wrap:wrap; margin-left:80px;">
+    <!-- การ์ดผู้เล่น SAKA -->
+     <div style="background:#fff; border-radius:4px; width:340px; box-shadow:0 2px 8px rgba(0,0,0,0.04); overflow:hidden;">
+      <img src="saka.jpg" alt="Bukayo Saka" style="width:100%; height:260px; object-fit:cover; background:#eee;">
+      <div style="display:flex; justify-content:space-between; align-items:flex-end; padding:16px 16px 0 16px;">
+        <div>
+          <span style="font-family:'Times New Roman', Times, serif Black,sans-serif; font-size:15px; color:#bbb; display:block;">BUKAYO</span>
+          <span style="font-family:'Times New Roman', Times, serif Black,sans-serif; font-size:24px; color:#111; font-weight:bold; letter-spacing:1px;">SAKA</span>
+        </div>
+        <span style="font-family:'Times New Roman', Times, serif Black,sans-serif; font-size:40px; color:#111; font-weight:bold; margin-left:16px;">7</span>
+      </div>
+      <div style="display:flex; align-items:center; gap:8px; padding:8px 16px 16px 16px;">
+        <img src="england.png" alt="england" style="width:24px; height:16px; object-fit:cover; border-radius:2px; border:1px solid #ddd;">
+        <span style="font-family:'Times New Roman', Times, serif Black,sans-serif;">England</span>
+      </div>
+    </div>
+    <!-- การ์ดผู้เล่น JESUS -->
+     <div style="background:#fff; border-radius:4px; width:340px; box-shadow:0 2px 8px rgba(0,0,0,0.04); overflow:hidden;">
+      <img src="jesus.jpg" alt="Gabriel Jesus" style="width:100%; height:260px; object-fit:cover; background:#eee;">
+      <div style="display:flex; justify-content:space-between; align-items:flex-end; padding:16px 16px 0 16px;">
+        <div>
+          <span style="font-family:'Times New Roman', Times, serif Black,sans-serif; font-size:15px; color:#bbb; display:block;">GABRIEL</span>
+          <span style="font-family:'Times New Roman', Times, serif Black,sans-serif; font-size:24px; color:#111; font-weight:bold; letter-spacing:1px;">JESUS</span>
+        </div>
+        <span style="font-family:'Times New Roman', Times, serif Black,sans-serif; font-size:40px; color:#111; font-weight:bold; margin-left:16px;">9</span>
+      </div>
+      <div style="display:flex; align-items:center; gap:8px; padding:8px 16px 16px 16px;">
+        <img src="brazil.png" alt="brazil" style="width:24px; height:16px; object-fit:cover; border-radius:2px; border:1px solid #ddd;">
+        <span style="font-family:'Times New Roman', Times, serif Black,sans-serif;">Brazil</span>
+      </div>
+    </div>
+    <!-- การ์ดผู้เล่น MARTILNELLI -->
+     <div style="background:#fff; border-radius:4px; width:340px; box-shadow:0 2px 8px rgba(0,0,0,0.04); overflow:hidden;">
+      <img src="martinelli.jpg" alt="Gabriel Martinelli" style="width:100%; height:260px; object-fit:cover; background:#eee;">
+      <div style="display:flex; justify-content:space-between; align-items:flex-end; padding:16px 16px 0 16px;">
+        <div>
+          <span style="font-family:'Times New Roman', Times, serif Black,sans-serif; font-size:15px; color:#bbb; display:block;">GABRIEL</span>
+          <span style="font-family:'Times New Roman', Times, serif Black,sans-serif; font-size:24px; color:#111; font-weight:bold; letter-spacing:1px;">MARTINELLI</span>
+        </div>
+        <span style="font-family:'Times New Roman', Times, serif Black,sans-serif; font-size:40px; color:#111; font-weight:bold; margin-left:16px;">11</span>
+      </div>
+      <div style="display:flex; align-items:center; gap:8px; padding:8px 16px 16px 16px;">
+        <img src="brazil.png" alt="brazil" style="width:24px; height:16px; object-fit:cover; border-radius:2px; border:1px solid #ddd;">
+        <span style="font-family:'Times New Roman', Times, serif Black,sans-serif;">Brazil</span>
+      </div>
+    </div>
+    <!-- การ์ดผู้เล่น GYOKERES -->
+     <div style="background:#fff; border-radius:4px; width:340px; box-shadow:0 2px 8px rgba(0,0,0,0.04); overflow:hidden;">
+      <img src="gyokeres.jpg" alt="Viktor Gyökeres" style="width:100%; height:260px; object-fit:cover; background:#eee;">
+      <div style="display:flex; justify-content:space-between; align-items:flex-end; padding:16px 16px 0 16px;">
+        <div>
+          <span style="font-family:'Times New Roman', Times, serif Black,sans-serif; font-size:15px; color:#bbb; display:block;">VIKTOR</span>
+          <span style="font-family:'Times New Roman', Times, serif Black,sans-serif; font-size:24px; color:#111; font-weight:bold; letter-spacing:1px;">GYÖKERES</span>
+        </div>
+        <span style="font-family:'Times New Roman', Times, serif Black,sans-serif; font-size:40px; color:#111; font-weight:bold; margin-left:16px;">14</span>
+      </div>
+      <div style="display:flex; align-items:center; gap:8px; padding:8px 16px 16px 16px;">
+        <img src="sweden.png" alt="sweden" style="width:24px; height:16px; object-fit:cover; border-radius:2px; border:1px solid #ddd;">
+        <span style="font-family:'Times New Roman', Times, serif Black,sans-serif;">Sweden</span>
+      </div>
+    </div>
+    <!-- การ์ดผู้เล่น TROSSARD -->
+     <div style="background:#fff; border-radius:4px; width:340px; box-shadow:0 2px 8px rgba(0,0,0,0.04); overflow:hidden;">
+      <img src="trossard.jpg" alt="Leandro Trossard" style="width:100%; height:260px; object-fit:cover; background:#eee;">
+      <div style="display:flex; justify-content:space-between; align-items:flex-end; padding:16px 16px 0 16px;">
+        <div>
+          <span style="font-family:'Times New Roman', Times, serif Black,sans-serif; font-size:15px; color:#bbb; display:block;">LEANDRO</span>
+          <span style="font-family:'Times New Roman', Times, serif Black,sans-serif; font-size:24px; color:#111; font-weight:bold; letter-spacing:1px;">TROSSARD</span>
+        </div>
+        <span style="font-family:'Times New Roman', Times, serif Black,sans-serif; font-size:40px; color:#111; font-weight:bold; margin-left:16px;">19</span>
+      </div>
+      <div style="display:flex; align-items:center; gap:8px; padding:8px 16px 16px 16px;">
+        <img src="belgium.png" alt="belgium" style="width:24px; height:16px; object-fit:cover; border-radius:2px; border:1px solid #ddd;">
+        <span style="font-family:'Times New Roman', Times, serif Black,sans-serif;">Belgium</span>
+      </div>
+    </div>
+    <!-- การ์ดผู้เล่น MADUEKE -->
+     <div style="background:#fff; border-radius:4px; width:340px; box-shadow:0 2px 8px rgba(0,0,0,0.04); overflow:hidden;">
+      <img src="madueke.jpg" alt="Noni Madueke" style="width:100%; height:260px; object-fit:cover; background:#eee;">
+      <div style="display:flex; justify-content:space-between; align-items:flex-end; padding:16px 16px 0 16px;">
+        <div>
+          <span style="font-family:'Times New Roman', Times, serif Black,sans-serif; font-size:15px; color:#bbb; display:block;">NONI</span>
+          <span style="font-family:'Times New Roman', Times, serif Black,sans-serif; font-size:24px; color:#111; font-weight:bold; letter-spacing:1px;">MADUEKE</span>
+        </div>
+        <span style="font-family:'Times New Roman', Times, serif Black,sans-serif; font-size:40px; color:#111; font-weight:bold; margin-left:16px;">20</span>
+      </div>
+      <div style="display:flex; align-items:center; gap:8px; padding:8px 16px 16px 16px;">
+        <img src="england.png" alt="england" style="width:24px; height:16px; object-fit:cover; border-radius:2px; border:1px solid #ddd;">
+        <span style="font-family:'Times New Roman', Times, serif Black,sans-serif;">England</span>
+      </div>
+    </div>
+    <!-- การ์ดผู้เล่น NELSON -->
+     <div style="background:#fff; border-radius:4px; width:340px; box-shadow:0 2px 8px rgba(0,0,0,0.04); overflow:hidden;">
+      <img src="nelson.jpg" alt="Reiss Nelson" style="width:100%; height:260px; object-fit:cover; background:#eee;">
+      <div style="display:flex; justify-content:space-between; align-items:flex-end; padding:16px 16px 0 16px;">
+        <div>
+          <span style="font-family:'Times New Roman', Times, serif Black,sans-serif; font-size:15px; color:#bbb; display:block;">REISS</span>
+          <span style="font-family:'Times New Roman', Times, serif Black,sans-serif; font-size:24px; color:#111; font-weight:bold; letter-spacing:1px;">NELSON</span>
+        </div>
+        <span style="font-family:'Times New Roman', Times, serif Black,sans-serif; font-size:40px; color:#111; font-weight:bold; margin-left:16px;">24</span>
+      </div>
+      <div style="display:flex; align-items:center; gap:8px; padding:8px 16px 16px 16px;">
+        <img src="england.png" alt="england" style="width:24px; height:16px; object-fit:cover; border-radius:2px; border:1px solid #ddd;">
+        <span style="font-family:'Times New Roman', Times, serif Black,sans-serif;">England</span>
+      </div>
+    </div>
+    <!-- การ์ดผู้เล่น HAVERTZ -->
+     <div style="background:#fff; border-radius:4px; width:340px; box-shadow:0 2px 8px rgba(0,0,0,0.04); overflow:hidden;">
+      <img src="havertz.jpg" alt="Kai Havertz" style="width:100%; height:260px; object-fit:cover; background:#eee;">
+      <div style="display:flex; justify-content:space-between; align-items:flex-end; padding:16px 16px 0 16px;">
+        <div>
+          <span style="font-family:'Times New Roman', Times, serif Black,sans-serif; font-size:15px; color:#bbb; display:block;">KAI</span>
+          <span style="font-family:'Times New Roman', Times, serif Black,sans-serif; font-size:24px; color:#111; font-weight:bold; letter-spacing:1px;">HAVERTZ</span>
+        </div>
+        <span style="font-family:'Times New Roman', Times, serif Black,sans-serif; font-size:40px; color:#111; font-weight:bold; margin-left:16px;">29</span>
+      </div>
+      <div style="display:flex; align-items:center; gap:8px; padding:8px 16px 16px 16px;">
+        <img src="germany.png" alt="germany" style="width:24px; height:16px; object-fit:cover; border-radius:2px; border:1px solid #ddd;">
+        <span style="font-family:'Times New Roman', Times, serif Black,sans-serif;">Germany</span>
+      </div>
+    </div>
+</div>
+  
+  <!-- HTML -->
+
+
+
+  
+
+  <script>
+    // JavaScript
+    function showMessage() {
+      alert("kod lww!!");
+    }
+  </script>
+
+</body>
+</html>
